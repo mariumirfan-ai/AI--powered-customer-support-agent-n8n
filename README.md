@@ -4,7 +4,7 @@ An n8n workflow that reads incoming emails, picks out the customer support ones,
 
 > Demo project, built and tested with sample data.
 
-![Workflow][Customer support workflow.png]
+![Workflow](CutomerSupportWorkflow.png)
 
 ## The problem
 
@@ -43,13 +43,14 @@ flowchart LR
 - **Answers come from documents.** The agent searches the company's own content through RAG instead of relying on the model's general knowledge.
 - **Every handled email is labelled.** The team can review what the agent replied to at any time.
 
-## Run it yourself
+## How it is set up
 
-1. Import `workflow.json` into n8n.
-2. Add your own credentials for Gmail, OpenRouter, Pinecone and Google Gemini.
-3. Load your support documents into a Pinecone index, using the same Gemini embedding model as the workflow.
-4. Create a Gmail label and select it in the *Customer Support label* node.
-5. Send a test email and check the reply before publishing the workflow.
+1. Support documents are loaded into a Pinecone index using Gemini embeddings.
+2. Gmail, OpenRouter, Pinecone and Google Gemini are connected through n8n credentials.
+3. The agent uses the same embedding model to search the index, so questions match the right documents.
+4. A dedicated Gmail label marks every email the agent has handled.
+
+The workflow file is not included in this repository. I'm happy to give a live walkthrough on request.
 
 ## Author
 
